@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badreddine Allali — Tech Lead Java / Architecte applicatif</title>
+<meta name="description" content="Tech Lead Java/JEE et architecte applicatif. Je fais évoluer des systèmes en production sans les arrêter. 8 ans sur des applications critiques, dont 4 ans et demi en assurance santé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ECEDEF;
+  --card:#FFFFFF;
+  --ink:#13171D;
+  --slate:#545C69;
+  --rule:#D4D8DE;
+  --teal:#0F5F58;
+  --teal-soft:#E3EEEC;
+  --rust:#B4451F;
+  --rust-soft:#F6E7E0;
+
+  --display:"Archivo",system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+
+  --max:1120px;
+  --gut:clamp(20px,5vw,64px);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--gut)}
+
+/* ---------- eyebrow / labels ---------- */
+.eyebrow{
+  font-family:var(--mono);font-size:11px;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--slate);
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(236,237,239,.88);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);
+}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:60px}
+.brand{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.01em}
+.brand span{color:var(--slate);font-weight:600}
+.nav{display:flex;gap:26px}
+.nav a{
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+  text-decoration:none;color:var(--slate);padding:4px 0;
+  border-bottom:1px solid transparent;transition:color .18s,border-color .18s;
+}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);border-bottom-color:var(--teal)}
+@media(max-width:720px){.nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(56px,9vw,110px) 0 clamp(40px,6vw,68px)}
+.hero h1{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(34px,6.2vw,66px);line-height:1.03;letter-spacing:-.035em;
+  margin:18px 0 0;max-width:16ch;
+}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .lede{
+  font-size:clamp(17px,2vw,20px);color:var(--slate);
+  max-width:56ch;margin:22px 0 0;
+}
+.hero .lede strong{color:var(--ink);font-weight:600}
+
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{
+  font-family:var(--mono);font-size:13px;letter-spacing:.02em;
+  text-decoration:none;padding:11px 20px;border:1px solid var(--ink);
+  transition:background .18s,color .18s,transform .18s;
+}
+.btn-solid{background:var(--ink);color:var(--paper)}
+.btn-solid:hover,.btn-solid:focus-visible{background:var(--teal);border-color:var(--teal)}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:var(--ink);color:var(--paper)}
+
+/* ---------- SIGNATURE : journal des migrations ---------- */
+.ledger{
+  margin-top:clamp(44px,6vw,72px);
+  background:var(--card);border:1px solid var(--rule);
+}
+.ledger-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  padding:16px 22px;border-bottom:1px solid var(--rule);
+}
+.ledger-head h2{font-family:var(--display);font-size:14px;font-weight:700;letter-spacing:-.01em;margin:0}
+.ledger-rows{padding:8px 0}
+.lrow{
+  display:grid;grid-template-columns:62px minmax(0,1fr) 34px minmax(0,1fr) minmax(0,1.05fr);
+  align-items:center;gap:14px;
+  padding:11px 22px;font-family:var(--mono);font-size:13.5px;
+  border-bottom:1px solid transparent;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .5s ease,transform .5s ease,background .18s;
+}
+.lrow.in{opacity:1;transform:none}
+.lrow:hover{background:#F7F8F9}
+.lrow .yr{color:var(--slate);font-size:12px}
+.lrow .from{color:var(--rust);background:var(--rust-soft);padding:2px 8px;justify-self:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lrow .arw{color:var(--slate);text-align:center;letter-spacing:-.1em}
+.lrow .to{color:var(--teal);background:var(--teal-soft);padding:2px 8px;font-weight:500;justify-self:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lrow .note{color:var(--slate);font-size:12px}
+.ledger-foot{
+  padding:14px 22px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:12px;color:var(--slate);
+}
+@media(max-width:760px){
+  .lrow{grid-template-columns:52px 1fr;gap:6px 10px;padding:14px 16px;border-bottom:1px solid var(--rule)}
+  .lrow .yr{grid-row:1}
+  .lrow .from{grid-column:2}
+  .lrow .arw{display:none}
+  .lrow .to{grid-column:2;position:relative;margin-left:18px}
+  .lrow .to::before{content:"▶";position:absolute;left:-18px;color:var(--slate);font-size:10px}
+  .lrow .note{grid-column:2}
+  .ledger-head,.ledger-foot{padding-inline:16px}
+}
+
+/* ---------- mesures ---------- */
+.measures{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--card)}
+.measures .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule)}
+.mcell{background:var(--card);padding:30px clamp(16px,3vw,32px)}
+.mcell .val{
+  font-family:var(--display);font-weight:800;letter-spacing:-.04em;
+  font-size:clamp(28px,4vw,42px);line-height:1;color:var(--teal);
+}
+.mcell .lab{font-size:14px;color:var(--slate);margin-top:10px;line-height:1.4}
+@media(max-width:860px){.measures .wrap{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- sections ---------- */
+.section{padding:clamp(60px,8vw,104px) 0}
+.section-head{max-width:60ch;margin-bottom:clamp(30px,4vw,48px)}
+.section-head h2{
+  font-family:var(--display);font-weight:700;letter-spacing:-.03em;
+  font-size:clamp(26px,3.6vw,38px);line-height:1.1;margin:12px 0 0;
+}
+.section-head p{color:var(--slate);margin:14px 0 0}
+
+/* ---------- études de cas ---------- */
+.cases{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.case{background:var(--card);padding:clamp(24px,3.4vw,40px)}
+.case-top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.tag{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--teal);border:1px solid var(--teal);padding:3px 9px;
+}
+.case h3{
+  font-family:var(--display);font-weight:700;letter-spacing:-.025em;
+  font-size:clamp(20px,2.6vw,27px);line-height:1.16;margin:10px 0 0;max-width:24ch;
+}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,38px);margin-top:26px}
+@media(max-width:820px){.case-grid{grid-template-columns:1fr;gap:22px}}
+.case-grid h4{
+  font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--slate);font-weight:500;margin:0 0 8px;
+}
+.case-grid p{margin:0;font-size:15.5px;line-height:1.6}
+.outcome{
+  margin-top:26px;padding:18px 22px;background:var(--teal-soft);
+  border-left:3px solid var(--teal);
+}
+.outcome .k{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:6px}
+.outcome p{margin:0;font-size:16px}
+.outcome b{font-family:var(--mono);font-weight:700;font-size:15px}
+.case-env{
+  margin-top:22px;padding-top:16px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:12px;color:var(--slate);line-height:1.75;
+}
+
+/* ---------- stack ---------- */
+.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+@media(max-width:860px){.stack{grid-template-columns:1fr}}
+.scol{background:var(--card);padding:26px clamp(18px,2.4vw,28px)}
+.scol h3{font-family:var(--display);font-size:15px;font-weight:700;margin:0 0 14px;letter-spacing:-.01em}
+.scol ul{list-style:none;margin:0;padding:0}
+.scol li{font-family:var(--mono);font-size:12.5px;color:var(--slate);padding:5px 0;border-bottom:1px dotted var(--rule)}
+.scol li:last-child{border-bottom:0}
+.scol li b{color:var(--ink);font-weight:500}
+
+/* ---------- parcours ---------- */
+.path{border-top:1px solid var(--rule)}
+.prow{
+  display:grid;grid-template-columns:210px 1fr;gap:clamp(16px,3vw,40px);
+  padding:26px 0;border-bottom:1px solid var(--rule);
+}
+@media(max-width:760px){.prow{grid-template-columns:1fr;gap:8px}}
+.prow .when{font-family:var(--mono);font-size:12.5px;color:var(--slate);line-height:1.6}
+.prow h3{font-family:var(--display);font-size:18px;font-weight:700;margin:0;letter-spacing:-.015em}
+.prow .who{color:var(--teal);font-weight:600}
+.prow p{margin:8px 0 0;color:var(--slate);font-size:15.5px;max-width:70ch}
+
+/* ---------- contact ---------- */
+.contact{background:var(--ink);color:var(--paper);padding:clamp(56px,7vw,92px) 0}
+.contact h2{
+  font-family:var(--display);font-weight:800;letter-spacing:-.035em;
+  font-size:clamp(28px,4.4vw,48px);line-height:1.06;margin:14px 0 0;max-width:18ch;
+}
+.contact .eyebrow{color:#8B95A3}
+.contact p{color:#A9B2BE;max-width:52ch;margin:18px 0 0}
+.clist{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:34px;font-family:var(--mono);font-size:14px}
+.clist a{color:var(--paper);text-decoration:none;border-bottom:1px solid #3A424E;padding-bottom:3px;transition:border-color .18s}
+.clist a:hover,.clist a:focus-visible{border-bottom-color:var(--paper)}
+.foot{margin-top:52px;padding-top:22px;border-top:1px solid #262D37;font-family:var(--mono);font-size:11.5px;color:#6E7885}
+
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .lrow{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">Badreddine Allali <span>— Tech Lead Java</span></div>
+    <nav class="nav">
+      <a href="#cas">Études de cas</a>
+      <a href="#stack">Stack</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Tech Lead Java/JEE · Architecte applicatif · Villeneuve-Loubet</p>
+    <h1>Je fais évoluer des systèmes <em>en production</em> sans les arrêter.</h1>
+    <p class="lede">Huit ans sur des applications web critiques, dont quatre ans et demi sur le SI d'un courtier grossiste en assurance santé et prévoyance — des plateformes utilisées par tout un réseau de courtiers et leurs assurés. <strong>Migrations de versions, performance, architecture microservices, mise en production.</strong></p>
+    <div class="cta-row">
+      <a class="btn btn-solid" href="#cas">Voir les études de cas</a>
+      <a class="btn btn-ghost" href="#contact">Me contacter</a>
+    </div>
+
+    <!-- SIGNATURE -->
+    <div class="ledger" id="ledger">
+      <div class="ledger-head">
+        <h2>Journal des migrations</h2>
+        <span class="eyebrow">avant → après</span>
+      </div>
+      <div class="ledger-rows">
+        <div class="lrow"><span class="yr">2020</span><span class="from">Liferay 6.2</span><span class="arw">──▶</span><span class="to">Liferay 7.2</span><span class="note">portail assurance en service</span></div>
+        <div class="lrow"><span class="yr">2023</span><span class="from">Java 8</span><span class="arw">──▶</span><span class="to">Java 11</span><span class="note">+ montée Tomcat</span></div>
+        <div class="lrow"><span class="yr">2024</span><span class="from">Spring Boot 2</span><span class="arw">──▶</span><span class="to">Spring Boot 3</span><span class="note">javax → jakarta, sur tout le code</span></div>
+        <div class="lrow"><span class="yr">2025</span><span class="from">Java 11</span><span class="arw">──▶</span><span class="to">Java 21 LTS</span><span class="note">aucune fenêtre d'arrêt</span></div>
+        <div class="lrow"><span class="yr">2025</span><span class="from">Ellipse 1.1.0 / VueJS</span><span class="arw">──▶</span><span class="to">Angular 21</span><span class="note">refactoring global du front</span></div>
+        <div class="lrow"><span class="yr">2026</span><span class="from">hébergement mutualisé</span><span class="arw">──▶</span><span class="to">AWS</span><span class="note">reprise de l'infrastructure</span></div>
+      </div>
+      <div class="ledger-foot">Six montées de version majeures — basculées en rolling update Kubernetes, sans coupure côté utilisateur.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MESURES ============ -->
+<section class="measures" aria-label="Chiffres clés">
+  <div class="wrap">
+    <div class="mcell"><div class="val">−88 %</div><div class="lab">de temps de chargement sur les pages les plus lentes</div></div>
+    <div class="mcell"><div class="val">3 → 10</div><div class="lab">développeurs pilotés selon les projets</div></div>
+    <div class="mcell"><div class="val">1 / mois</div><div class="lab">cycle de livraison stabilisé, hotfix à la demande</div></div>
+    <div class="mcell"><div class="val">4,5 ans</div><div class="lab">sur le même SI métier assurance santé</div></div>
+  </div>
+</section>
+
+<!-- ============ ÉTUDES DE CAS ============ -->
+<section class="section" id="cas">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Études de cas</p>
+      <h2>Quatre problèmes, et comment je les ai traités.</h2>
+      <p>Le détail compte plus que la liste des technologies. Voici le contexte, les contraintes et les décisions — pas seulement le résultat.</p>
+    </div>
+
+    <div class="cases">
+
+      <!-- 1 -->
+      <article class="case">
+        <div class="case-top"><span class="tag">Performance</span></div>
+        <h3>Un portail dont certaines pages mettaient deux minutes à s'afficher</h3>
+        <div class="case-grid">
+          <div>
+            <h4>Le contexte</h4>
+            <p>Un portail Liferay utilisé quotidiennement par un réseau de courtiers et par les assurés d'un grossiste en assurance santé. Les parcours les plus consultés étaient aussi les plus lents : 60 secondes pour certaines pages, 120 pour d'autres.</p>
+          </div>
+          <div>
+            <h4>La contrainte</h4>
+            <p>Impossible de tout réécrire : l'application est en service, les livraisons fonctionnelles continuent en parallèle. Il fallait cibler, mesurer, et intervenir là où le gain était réel plutôt que là où le code était laid.</p>
+          </div>
+          <div>
+            <h4>Les décisions</h4>
+            <p>Profilage pour isoler les traitements réellement coûteux, refonte de ces traitements uniquement, puis mise en place de mécanismes de cache sur les données à faible volatilité. Le reste du code n'a pas été touché.</p>
+          </div>
+        </div>
+        <div class="outcome">
+          <span class="k">Résultat</span>
+          <p><b>60 s → 10 s</b> et <b>120 s → 15 s</b> sur les pages critiques. Soit 83 % et 88 % de temps gagné, sur les parcours les plus utilisés de la plateforme.</p>
+        </div>
+        <div class="case-env">Liferay 7.2 · Java 8 → 11 · Spring Boot · mécanismes de cache · SonarQube</div>
+      </article>
+
+      <!-- 2 -->
+      <article class="case">
+        <div class="case-top"><span class="tag">Modernisation</span></div>
+        <h3>Passer de Java 8 à Java 21 sans jamais arrêter l'application</h3>
+        <div class="case-grid">
+          <div>
+            <h4>Le contexte</h4>
+            <p>Une application métier en Java 8 — une version sortie en 2014 — qui devait rejoindre un socle supporté. En parallèle, l'équipe continuait de livrer des évolutions fonctionnelles tous les mois.</p>
+          </div>
+          <div>
+            <h4>La contrainte</h4>
+            <p>Le passage à Spring Boot 3 impose le renommage complet du namespace <span style="font-family:var(--mono);font-size:.92em">javax</span> vers <span style="font-family:var(--mono);font-size:.92em">jakarta</span>. Cela touche chaque import, chaque dépendance tierce, et casse tout ce qui n'est pas recompilé. Aucune fenêtre d'arrêt n'était envisageable.</p>
+          </div>
+          <div>
+            <h4>Les décisions</h4>
+            <p>Montée par paliers — 8, puis 11, puis 21 — plutôt qu'un saut unique, chaque palier validé en intégration avant d'être propagé. Basculement en rolling update Kubernetes : plusieurs pods, sondes de disponibilité et arrêt gracieux, pour que le remplacement soit invisible côté utilisateur. La chaîne CI/CD a servi de filet.</p>
+          </div>
+        </div>
+        <div class="outcome">
+          <span class="k">Résultat</span>
+          <p>Application en <b>Java 21 LTS</b> et <b>Spring Boot 3</b>, sans interruption de service, avec un cycle de livraison mensuel maintenu pendant toute la durée de l'opération.</p>
+        </div>
+        <div class="case-env">Java 8 → 11 → 21 · Spring Boot 2 → 3 · javax → jakarta · Kubernetes (rolling update) · Docker · GitLab CI/CD · SonarQube</div>
+      </article>
+
+      <!-- 3 -->
+      <article class="case">
+        <div class="case-top"><span class="tag">Refonte front</span></div>
+        <h3>Reprendre un front vieillissant sans geler les évolutions</h3>
+        <div class="case-grid">
+          <div>
+            <h4>Le contexte</h4>
+            <p>Une base front construite sur Ellipse 1.1.0 et VueJS, devenue coûteuse à faire évoluer, sur des applications santé qui devaient continuer d'avancer fonctionnellement.</p>
+          </div>
+          <div>
+            <h4>La contrainte</h4>
+            <p>Une réécriture complète en une fois aurait bloqué la roadmap pendant des mois. Il fallait une trajectoire qui laisse l'équipe livrer pendant la refonte.</p>
+          </div>
+          <div>
+            <h4>Les décisions</h4>
+            <p>Migration progressive vers Angular 21, développement d'une bibliothèque de nouveaux composants réutilisables, et refactoring global mené au fil des écrans repris plutôt qu'en chantier séparé.</p>
+          </div>
+        </div>
+        <div class="outcome">
+          <span class="k">Résultat</span>
+          <p>Front sur <b>Angular 21</b>, base de composants réutilisable, et une dette technique traitée au fur et à mesure sans arrêt de la production de valeur.</p>
+        </div>
+        <div class="case-env">Angular 21 · TypeScript · VueJS · Ellipse 1.1.0 · microservices REST/JAX-RS</div>
+      </article>
+
+      <!-- 4 -->
+      <article class="case">
+        <div class="case-top"><span class="tag">Outillage</span></div>
+        <h3>Relier Figma au code, et former l'équipe à travailler avec l'IA</h3>
+        <div class="case-grid">
+          <div>
+            <h4>Le contexte</h4>
+            <p>Entre une maquette validée dans Figma et le composant livré en production, le trajet passait par une retranscription manuelle : lent, répétitif, et source d'écarts avec le design.</p>
+          </div>
+          <div>
+            <h4>La contrainte</h4>
+            <p>Les outils de génération assistée par IA ne valent que s'ils s'insèrent dans une chaîne existante. Il ne s'agissait pas de faire une démonstration, mais de gagner du temps sur un flux de travail réel.</p>
+          </div>
+          <div>
+            <h4>Les décisions</h4>
+            <p>Mise en place de serveurs MCP connectés à Figma pour alimenter automatiquement la bibliothèque de composants front. En parallèle, conception et animation d'une formation interne au spec-driven development.</p>
+          </div>
+        </div>
+        <div class="outcome">
+          <span class="k">Résultat</span>
+          <p>Délai réduit entre maquette et code livré, et une pratique de développement assisté par IA <b>diffusée dans l'équipe</b> plutôt que restée entre les mains d'une personne.</p>
+        </div>
+        <div class="case-env">Serveurs MCP · Figma · spec-driven development (SDD) · Angular 21</div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section class="section" id="stack" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Stack</p>
+      <h2>Ce sur quoi je travaille au quotidien.</h2>
+    </div>
+    <div class="stack">
+      <div class="scol">
+        <h3>Back-end</h3>
+        <ul>
+          <li><b>Java</b> 8 / 11 / 21 LTS</li>
+          <li><b>Spring Boot</b> 2 &amp; 3</li>
+          <li><b>JEE</b>, JAX-RS</li>
+          <li><b>Liferay DXP</b> 6.2 → 7.4</li>
+          <li>Microservices REST</li>
+        </ul>
+      </div>
+      <div class="scol">
+        <h3>Front-end</h3>
+        <ul>
+          <li><b>Angular</b> jusqu'à v21</li>
+          <li><b>TypeScript</b></li>
+          <li>React, VueJS</li>
+          <li>JSP / JSF, jQuery</li>
+          <li>HTML5, CSS3, Bootstrap</li>
+        </ul>
+      </div>
+      <div class="scol">
+        <h3>Cloud &amp; infrastructure</h3>
+        <ul>
+          <li><b>AWS</b>, Azure</li>
+          <li><b>Kubernetes</b>, Docker</li>
+          <li>Liferay PaaS</li>
+          <li>Tomcat</li>
+        </ul>
+      </div>
+      <div class="scol">
+        <h3>Sécurité &amp; IAM</h3>
+        <ul>
+          <li><b>Keycloak</b></li>
+          <li>OAuth2, OIDC, JWT</li>
+          <li>SSO, double authentification</li>
+        </ul>
+      </div>
+      <div class="scol">
+        <h3>Données &amp; messaging</h3>
+        <ul>
+          <li>Oracle, PostgreSQL, MySQL</li>
+          <li>MongoDB, Elasticsearch</li>
+          <li><b>RabbitMQ</b></li>
+        </ul>
+      </div>
+      <div class="scol">
+        <h3>Livraison &amp; qualité</h3>
+        <ul>
+          <li><b>GitLab CI/CD</b>, Jenkins, Ansible</li>
+          <li>ELK, Grafana, Dynatrace</li>
+          <li>JUnit, Mockito, SonarQube</li>
+          <li>Modèle C4, UML</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARCOURS ============ -->
+<section class="section" id="parcours" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Parcours</p>
+      <h2>Huit ans, quatre contextes.</h2>
+    </div>
+    <div class="path">
+      <div class="prow">
+        <div class="when">Sept. 2023 — aujourd'hui<br>Assurance santé &amp; prévoyance</div>
+        <div>
+          <h3>Tech Lead Java/JEE — <span class="who">TCNI, mission Kereis Solutions</span></h3>
+          <p>Pilotage technique d'équipes de 3 à 10 développeurs, arbitrages d'architecture, responsabilité des mises en production. Portail Liferay du périmètre SwissLife / Cegema, puis projets santé : Java 21, Spring Boot 3, Angular 21, migration vers AWS, outillage MCP.</p>
+        </div>
+      </div>
+      <div class="prow">
+        <div class="when">Déc. 2022 — août 2023<br>Énergie</div>
+        <div>
+          <h3>Consultant / Développeur Liferay — <span class="who">Symolia, mission EDF</span></h3>
+          <p>Cadrage et décisions d'architecture d'un nouveau portail. Conception de TagLibs et de templates réutilisés par toute l'équipe. Migrations Java 8 → 11 et montée de version Tomcat.</p>
+        </div>
+      </div>
+      <div class="prow">
+        <div class="when">Août 2020 — déc. 2022<br>Télécoms</div>
+        <div>
+          <h3>Ingénieur logiciel, référent technique — <span class="who">Orange Business Services</span></h3>
+          <p>Référent technique sur le centre de service CEGEMA (assurance) et le projet Isereadom (santé). Web services Liferay, intégrations avec Salesforce et MuleSoft, optimisation de performance, qualification des demandes métier.</p>
+        </div>
+      </div>
+      <div class="prow">
+        <div class="when">Mai 2018 — août 2020<br>Distribution</div>
+        <div>
+          <h3>Ingénieur logiciel Java/Liferay — <span class="who">Logista IT</span></h3>
+          <p>Conception et développement from scratch d'un portail de location de véhicules : workflows et rôles Liferay, recherche avancée avec Elasticsearch, mise en place de la chaîne d'intégration continue.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ CONTACT ============ -->
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Un existant à faire évoluer ? Parlons-en.</h2>
+    <p>Ouvert aux postes de Tech Lead et d'architecte applicatif, en CDI comme en freelance. Basé à Villeneuve-Loubet, à proximité de Sophia&nbsp;Antipolis.</p>
+    <div class="clist">
+      <a href="mailto:Allali.badredine@gmail.com">Allali.badredine@gmail.com</a>
+      <a href="tel:+33758575288">+33 7 58 57 52 88</a>
+      <a href="https://www.linkedin.com/in/badreddine-allali-b03119153/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="foot">Badreddine Allali — Tech Lead Java/JEE, architecte applicatif. Villeneuve-Loubet (06).</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var rows = document.querySelectorAll('.lrow');
+  if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    rows.forEach(function(r){ r.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var i = Array.prototype.indexOf.call(rows, e.target);
+      e.target.style.transitionDelay = (i * 90) + 'ms';
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.2 });
+  rows.forEach(function(r){ io.observe(r); });
+})();
+</script>
+</body>
+</html>
